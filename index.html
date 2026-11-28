@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EWU Campus Navigator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav><strong>EWU / Campus Navigator</strong><a href="https://github.com/AWPriyo/University-Campus-Navigation-System">GitHub Source</a></nav>
+    <div class="hero">
+      <p class="eyebrow">EAST WEST UNIVERSITY · ALGORITHM PROJECT</p>
+      <h1>Campus navigation<br>and network optimization</h1>
+      <p>Explore shortest paths, cable networks and distance rankings using three fundamental algorithms.</p>
+      <a class="button" href="#navigator">Explore campus</a>
+    </div>
+  </header>
+  <main>
+    <div class="stats"><div><strong>7</strong>Campus locations</div><div><strong>10</strong>Direct connections</div><div><strong>3</strong>Algorithms</div></div>
+    <p class="note">Academic demonstration using simulated distances, not a surveyed campus map.</p>
+    <section id="navigator" class="layout">
+      <article class="panel">
+        <p class="eyebrow">01 / DIJKSTRA</p>
+        <h2>Find a shortest path</h2>
+        <label for="source">Starting location</label><select id="source"></select>
+        <label for="destination">Destination</label><select id="destination"></select>
+        <button id="find">Find shortest path</button>
+        <button id="all" class="secondary">Show all distances from source</button>
+        <div id="route" class="result" aria-live="polite">Choose two locations to find a route.</div>
+      </article>
+      <article class="panel graph-panel">
+        <div class="heading"><h2>Campus graph</h2><span id="graphMode">All connections</span></div>
+        <svg id="graph" viewBox="0 0 640 370" role="img" aria-label="Schematic campus graph"></svg>
+        <p class="note">Edge labels show distance in meters. Highlighted edges show the selected route or network.</p>
+        <button id="reset" class="secondary">Reset graph</button>
+      </article>
+    </section>
+    <section class="layout equal">
+      <article class="panel">
+        <p class="eyebrow">02 / PRIM</p><h2>Optimal cable network</h2>
+        <p>Connect all locations with minimum total cable length.</p>
+        <button id="network">Generate minimum spanning tree</button>
+        <div id="networkResult" class="result" aria-live="polite">Generate a network to see the required connections.</div>
+      </article>
+      <article class="panel">
+        <p class="eyebrow">03 / QUICK SORT</p><h2>Rank campus locations</h2>
+        <p>Sort locations by their calculated shortest distance from Main Gate.</p>
+        <button id="sort">Sort locations</button>
+        <div id="sortResult" class="result" aria-live="polite">Distance rankings will appear here.</div>
+      </article>
+    </section>
+    <section class="panel"><h2>Adjacency matrix</h2><p>Zero means no direct connection or the same location.</p><div class="table-wrap" id="matrix"></div></section>
+    <section class="panel"><h2>About the algorithms</h2><div class="algorithm-list">
+      <div><h3>Dijkstra</h3><p>Greedy shortest path search.</p><code>O(V²)</code></div>
+      <div><h3>Prim</h3><p>Greedy minimum spanning tree.</p><code>O(V²)</code></div>
+      <div><h3>Quick Sort</h3><p>Divide and conquer sorting.</p><code>Average O(n log n), worst O(n²)</code></div>
+    </div></section>
+  </main>
+  <footer>Academic Algorithm Project · Department of CSE · East West University<br>Static browser demo of the C++ project.</footer>
+</body>
+</html>
